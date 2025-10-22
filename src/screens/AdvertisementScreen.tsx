@@ -42,7 +42,7 @@ export const getLocalIPAddress = async (): Promise<string> => {
 
 // const apiBaseUrl = config.apiBaseUrl;
 
-const apiBaseUrl = 'https://api.avik.tech/api';
+const apiBaseUrl = 'https://api.zonely.ca/api';
 
 const AdvertisementScreen = ({navigation}) => {
   const {
@@ -452,48 +452,47 @@ const AdvertisementScreen = ({navigation}) => {
               alignItems: 'center',
               backgroundColor: 'rgba(0, 0, 0, 0.5)',
             }}>
-              <View
-                style={{
-                  width: 300,
-                  padding: 20,
-                  backgroundColor: 'white',
-                  borderRadius: 10,
-                  alignItems: 'center',
-                }}>
-                <Text style={{fontSize: 14, marginBottom: 10}}>
-                  ADS_Name: {screenNameADS}
-                </Text>
-                <Text style={{fontSize: 14, marginBottom: 10}}>
-                  Localhost: {localIP}
-                </Text>
-                <Text style={{fontSize: 14, marginBottom: 10}}>
-                  ServerIp: {ServerIp}
-                </Text>
-                <Text style={{fontSize: 18, marginBottom: 10}}>
-                  Select Channel
-                </Text>
+            <View
+              style={{
+                width: 300,
+                padding: 20,
+                backgroundColor: 'white',
+                borderRadius: 10,
+                alignItems: 'center',
+              }}>
+              <Text style={{fontSize: 14, marginBottom: 10}}>
+                ADS_Name: {screenNameADS}
+              </Text>
+              <Text style={{fontSize: 14, marginBottom: 10}}>
+                Localhost: {localIP}
+              </Text>
+              <Text style={{fontSize: 14, marginBottom: 10}}>
+                ServerIp: {ServerIp}
+              </Text>
+              <Text style={{fontSize: 18, marginBottom: 10}}>
+                Select Channel
+              </Text>
 
-                {/* Native Pressable buttons với TV focus support đơn giản */}
-                {advertisements &&
-                  Object.keys(advertisements).map((channel, index) => (
-                    <Pressable
-                      key={channel}
-                      onPress={() => handleChannelChange(channel)}
-                      android_disableSound={false}
-                      style={({pressed}) => [
-                        {
-                          padding: 10,
-                          marginVertical: 5,
-                          backgroundColor:
-                            channel === selectedChannel
-                              ? COLORS.BLUE
-                              : '#f1f1f1',
-                          width: '100%',
-                          alignItems: 'center',
-                          borderRadius: 5,
-                        },
-                        // TV Focus styling - dùng state thay vì callback
-                        focusedIndex === index && isModalFocused && {
+              {/* Native Pressable buttons với TV focus support đơn giản */}
+              {advertisements &&
+                Object.keys(advertisements).map((channel, index) => (
+                  <Pressable
+                    key={channel}
+                    onPress={() => handleChannelChange(channel)}
+                    android_disableSound={false}
+                    style={({pressed}) => [
+                      {
+                        padding: 10,
+                        marginVertical: 5,
+                        backgroundColor:
+                          channel === selectedChannel ? COLORS.BLUE : '#f1f1f1',
+                        width: '100%',
+                        alignItems: 'center',
+                        borderRadius: 5,
+                      },
+                      // TV Focus styling - dùng state thay vì callback
+                      focusedIndex === index &&
+                        isModalFocused && {
                           borderWidth: 3,
                           borderColor: '#FFD700', // Màu vàng để highlight focus
                           backgroundColor:
@@ -502,77 +501,99 @@ const AdvertisementScreen = ({navigation}) => {
                               : '#e8e8e8',
                           transform: [{scale: 1.05}], // Slight zoom when focused
                         },
-                        pressed && {
-                          opacity: 0.8,
-                        },
-                      ]}
-                      onFocus={() => {
-                        console.log(
-                          `🎯 Native Focus on channel ${index}: ${channel}`,
-                        );
-                        setFocusedIndex(index);
-                        setIsModalFocused(true);
-                      }}
-                      onBlur={() => {
-                        console.log(
-                          `😶‍🌫️ Native Blur from channel ${index}: ${channel}`,
-                        );
+                      pressed && {
+                        opacity: 0.8,
+                      },
+                    ]}
+                    onFocus={() => {
+                      console.log(
+                        `🎯 Native Focus on channel ${index}: ${channel}`,
+                      );
+                      setFocusedIndex(index);
+                      setIsModalFocused(true);
+                    }}
+                    onBlur={() => {
+                      console.log(
+                        `😶‍🌫️ Native Blur from channel ${index}: ${channel}`,
+                      );
+                    }}>
+                    <Text
+                      style={{
+                        color: channel === selectedChannel ? '#fff' : '#000',
+                        fontWeight:
+                          focusedIndex === index && isModalFocused
+                            ? 'bold'
+                            : 'normal',
+                        fontSize:
+                          focusedIndex === index && isModalFocused ? 16 : 14,
                       }}>
-                      <Text
-                        style={{
-                          color: channel === selectedChannel ? '#fff' : '#000',
-                          fontWeight: focusedIndex === index && isModalFocused ? 'bold' : 'normal',
-                          fontSize: focusedIndex === index && isModalFocused ? 16 : 14,
-                        }}>
-                        {channel}
-                      </Text>
-                    </Pressable>
-                  ))}
+                      {channel}
+                    </Text>
+                  </Pressable>
+                ))}
 
-                {/* Native Pressable Exit button */}
-                <Pressable
-                  onPress={handleExitApp}
-                  android_disableSound={false}
-                  style={({pressed}) => [
-                    {
-                      padding: 10,
-                      marginTop: 20,
-                      backgroundColor: '#FF5252',
-                      width: '100%',
-                      alignItems: 'center',
-                      borderRadius: 5,
-                    },
-                    // TV Focus styling for Exit button
-                    focusedIndex === (advertisements ? Object.keys(advertisements).length : 0) && isModalFocused && {
+              {/* Native Pressable Exit button */}
+              <Pressable
+                onPress={handleExitApp}
+                android_disableSound={false}
+                style={({pressed}) => [
+                  {
+                    padding: 10,
+                    marginTop: 20,
+                    backgroundColor: '#FF5252',
+                    width: '100%',
+                    alignItems: 'center',
+                    borderRadius: 5,
+                  },
+                  // TV Focus styling for Exit button
+                  focusedIndex ===
+                    (advertisements ? Object.keys(advertisements).length : 0) &&
+                    isModalFocused && {
                       borderWidth: 3,
                       borderColor: '#FFD700',
                       backgroundColor: '#FF3030',
                       transform: [{scale: 1.05}],
                     },
-                    pressed && {
-                      opacity: 0.8,
-                    },
-                  ]}
-                  onFocus={() => {
-                    const exitIndex = advertisements ? Object.keys(advertisements).length : 0;
-                    console.log(`🎯 Native Focus on Exit button (index ${exitIndex})`);
-                    setFocusedIndex(exitIndex);
-                    setIsModalFocused(true);
-                  }}
-                  onBlur={() => {
-                    console.log('😶‍🌫️ Native Blur from Exit button');
+                  pressed && {
+                    opacity: 0.8,
+                  },
+                ]}
+                onFocus={() => {
+                  const exitIndex = advertisements
+                    ? Object.keys(advertisements).length
+                    : 0;
+                  console.log(
+                    `🎯 Native Focus on Exit button (index ${exitIndex})`,
+                  );
+                  setFocusedIndex(exitIndex);
+                  setIsModalFocused(true);
+                }}
+                onBlur={() => {
+                  console.log('😶‍🌫️ Native Blur from Exit button');
+                }}>
+                <Text
+                  style={{
+                    color: '#fff',
+                    fontWeight:
+                      focusedIndex ===
+                        (advertisements
+                          ? Object.keys(advertisements).length
+                          : 0) && isModalFocused
+                        ? 'bold'
+                        : 'normal',
+                    fontSize:
+                      focusedIndex ===
+                        (advertisements
+                          ? Object.keys(advertisements).length
+                          : 0) && isModalFocused
+                        ? 16
+                        : 14,
                   }}>
-                  <Text
-                    style={{
-                      color: '#fff',
-                      fontWeight: focusedIndex === (advertisements ? Object.keys(advertisements).length : 0) && isModalFocused ? 'bold' : 'normal',
-                      fontSize: focusedIndex === (advertisements ? Object.keys(advertisements).length : 0) && isModalFocused ? 16 : 14,
-                    }}>
-                    Exit App
-                  </Text>
-                </Pressable>
-              </View>
+                  Exit App
+                </Text>
+              </Pressable>
             </View>
+          </View>
         </Modal>
 
         {isPasswordPromptVisible && (
